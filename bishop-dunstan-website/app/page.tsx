@@ -1,269 +1,415 @@
+import Image from "next/image";
+import ScrollReveal from "@/components/scrollreveal";
+
 const highlights = [
   {
     icon: "◎",
     title: "Quality Education",
-    description: "Learning that builds knowledge and skills.",
+    description: "Learning that builds knowledge, confidence and practical skills.",
   },
   {
     icon: "✦",
     title: "Dedicated Teachers",
-    description: "Supporting learners to reach their potential.",
+    description: "Supporting every learner to discover and reach their potential.",
   },
   {
     icon: "★",
     title: "Student Achievement",
-    description: "Celebrating growth and academic progress.",
+    description: "Encouraging growth, excellence and academic progress.",
   },
   {
     icon: "✿",
     title: "School Life",
-    description: "Discover sports, clubs and activities.",
+    description: "Explore sports, clubs, friendships and extracurricular activities.",
   },
 ];
 
 const quickLinks = [
-  { title: "Admissions", href: "#admissions" },
-  { title: "Academics", href: "#academics" },
-  { title: "School News", href: "#news" },
-  { title: "Contact Us", href: "#contact" },
+  {
+    number: "01",
+    title: "Admissions",
+    description: "Discover how to join our school community.",
+    href: "#admissions",
+  },
+  {
+    number: "02",
+    title: "Academics",
+    description: "Explore our learning and academic programmes.",
+    href: "#academics",
+  },
+  {
+    number: "03",
+    title: "School News",
+    description: "Stay informed about school activities and events.",
+    href: "#news",
+  },
+  {
+    number: "04",
+    title: "Contact Us",
+    description: "Get in touch with the school.",
+    href: "#contact",
+  },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen overflow-hidden bg-white text-school-navy">
+      <ScrollReveal />
+
       {/* TOP BAR */}
-      <div className="bg-[#102344] px-6 py-3 text-center text-sm text-white">
-        Welcome to Bishop Dunstan School's official website
+      <div className="bg-school-navy px-4 py-3 text-center text-xs font-medium tracking-wide text-white sm:text-sm">
+        Welcome to Bishop Dunstan School&apos;s official website
       </div>
 
-      {/* NAVIGATION */}
-      <header className="bg-white shadow-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-5">
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#102344] font-bold text-amber-400">
-              BD
-            </div>
-
-            <div>
-              <h1 className="text-xl font-extrabold text-[#102344]">
-                Bishop Dunstan
-              </h1>
-              <p className="text-xs text-slate-500">
-                School Website
-              </p>
-            </div>
-          </a>
-
-          <nav
-            aria-label="Main navigation"
-            className="flex flex-wrap items-center gap-5 text-sm font-semibold"
-          >
-            <a href="#" className="text-[#102344] hover:text-amber-600">
-              Home
-            </a>
-            <a href="#about" className="hover:text-amber-600">
-              About
-            </a>
-            <a href="#academics" className="hover:text-amber-600">
-              Academics
-            </a>
-            <a href="#news" className="hover:text-amber-600">
-              News
-            </a>
-            <a href="#contact" className="hover:text-amber-600">
-              Contact
-            </a>
-            <a
-              href="#admissions"
-              className="rounded-lg bg-amber-400 px-5 py-3 text-slate-950 hover:bg-amber-500"
-            >
-              Admissions
-            </a>
-          </nav>
-        </div>
-      </header>
-
       <main>
-        {/* HERO */}
-        <section className="bg-gradient-to-br from-[#102344] via-[#193861] to-[#27527c] text-white">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
-            <div>
-              <p className="mb-4 font-bold uppercase tracking-[0.2em] text-amber-400">
-                Welcome to
-              </p>
+        {/* HERO SECTION */}
+        <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#EAF7FF] via-white to-[#E9EDF0]">
+          {/* Decorative background shapes */}
+          <div className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#83CFFF]/30 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-32 left-1/3 -z-10 h-80 w-80 rounded-full bg-[#83CFFF]/20 blur-3xl" />
 
-              <h2 className="text-4xl font-extrabold leading-tight md:text-6xl">
-                Bishop Dunstan
+          <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28">
+            {/* HERO TEXT */}
+            <div className="hero-content">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#83CFFF] bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-school-navy shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-[#168ACB]" />
+                Welcome to Bishop Dunstan School
+              </div>
+
+              <h2 className="max-w-2xl text-4xl font-extrabold leading-[1.12] tracking-tight text-school-navy md:text-6xl">
+                Shaping Minds.
                 <br />
-                School
+                <span className="text-school-accent">
+                  Building Futures.
+                </span>
               </h2>
 
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-200">
+              <p className="mt-7 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
                 Discover our school community, explore learning
                 opportunities and stay connected with school life.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <a
-                  href="#admissions"
-                  className="rounded-lg bg-amber-400 px-7 py-4 font-bold text-slate-950 hover:bg-amber-500"
-                >
-                  Explore Admissions
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a href="/admissions" className="btn-primary">
+                  Explore Admissions <span aria-hidden="true">→</span>
                 </a>
 
-                <a
-                  href="#about"
-                  className="rounded-lg border border-white px-7 py-4 font-bold text-white hover:bg-white/10"
-                >
+                <a href="/about" className="btn-outline">
                   Discover Our School
                 </a>
               </div>
-            </div>
 
-            <div className="flex min-h-72 items-center justify-center rounded-3xl border border-white/20 bg-white/10 p-8 text-center shadow-2xl md:min-h-96">
-              <div>
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-400 text-3xl font-bold text-amber-400">
-                  BD
-                </div>
-                <p className="text-xl font-bold">
-                  Your School, Your Future
-                </p>
-                <p className="mt-3 text-sm text-slate-200">
-                  School photograph coming soon
-                </p>
+              <div className="mt-10 flex items-center gap-3 text-sm text-slate-500">
+                <span className="h-px w-10 bg-school-accent" />
+                Learning, growth and opportunity
               </div>
             </div>
+
+            {/* HERO IMAGE AREA */}
+            <div className="hero-image relative flex min-h-[340px] items-center justify-center overflow-hidden rounded-[2rem] border border-white bg-gradient-to-br from-[#83CFFF] via-[#D8F0FF] to-[#E9EDF0] p-8 shadow-[0_25px_65px_rgba(24,52,77,0.15)] md:min-h-[450px]">
+              <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full border-[25px] border-white/30" />
+              <div className="absolute -bottom-12 -left-12 h-52 w-52 rounded-full bg-white/30 blur-sm" />
+
+              <div className="relative z-10 max-w-sm rounded-3xl border border-white/70 bg-white/80 p-8 text-center shadow-xl backdrop-blur-sm">
+                <Image
+                  src="/school%20badge.png"
+                  alt="Bishop Dunstan School badge"
+                  width={100}
+                  height={100}
+                  className="mx-auto h-24 w-24 object-contain"
+                />
+
+                <h3 className="mt-5 text-2xl font-extrabold text-school-navy">
+                  Your School,
+                  <br />
+                  Your Future
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-slate-600">
+                  A place to learn, grow and build a brighter future.
+                </p>
+
+                <div className="mx-auto mt-6 h-1.5 w-16 rounded-full bg-school-accent" />
+              </div>
+
+              {/* Replace this visual with an actual school photograph
+                  when one is available in your public folder. */}
+            </div>
           </div>
+
+          <div className="h-2 bg-gradient-to-r from-[#83CFFF] via-[#168ACB] to-[#83CFFF]" />
         </section>
 
-        {/* HIGHLIGHTS */}
-        <section id="academics" className="bg-white py-16">
+        {/* SCHOOL HIGHLIGHTS */}
+        <section id="academics" className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-6">
+            <div className="reveal mb-12 text-center">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-school-accent">
+                What makes us special
+              </p>
+
+              <h2 className="mt-3 text-3xl font-extrabold text-school-navy md:text-4xl">
+                A Foundation for Success
+              </h2>
+
+              <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-500">
+                Discover the values and opportunities that contribute
+                to a rewarding school experience.
+              </p>
+            </div>
+
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {highlights.map((item) => (
+              {highlights.map((item, index) => (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-slate-100 bg-slate-50 p-7 shadow-sm"
+                  style={{ transitionDelay: `${index * 90}ms` }}
+                  className="feature-card reveal group"
                 >
-                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-100 text-3xl text-[#102344]">
+                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-school-sky-light text-3xl text-school-accent transition duration-300 group-hover:rotate-6 group-hover:scale-110">
                     {item.icon}
                   </div>
 
-                  <h3 className="text-xl font-bold text-[#102344]">
+                  <h3 className="text-lg font-bold text-school-navy">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-3 text-sm leading-7 text-slate-500">
                     {item.description}
                   </p>
+
+                  <div className="mt-6 h-1 w-10 rounded-full bg-school-sky transition-all duration-300 group-hover:w-20" />
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ABOUT */}
-        <section id="about" className="bg-slate-50 py-20">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2">
-            <div className="flex min-h-72 items-center justify-center rounded-3xl bg-gradient-to-br from-slate-200 to-blue-100 p-8 text-center text-slate-500">
-              School campus photograph
+        {/* ABOUT THE SCHOOL */}
+        <section id="about" className="bg-school-grey py-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:grid-cols-2">
+            {/* ABOUT IMAGE PLACEHOLDER */}
+            <div className="reveal relative flex min-h-[350px] items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#83CFFF] to-[#F7FBFE] p-8 shadow-lg">
+              <div className="absolute -left-14 -top-14 h-48 w-48 rounded-full bg-white/40" />
+              <div className="absolute -bottom-16 -right-12 h-56 w-56 rounded-full border-[28px] border-white/40" />
+
+              <div className="relative z-10 rounded-2xl bg-white/90 p-8 text-center shadow-md">
+                <Image
+                  src="/school%20badge.png"
+                  alt="Bishop Dunstan School badge"
+                  width={85}
+                  height={85}
+                  className="mx-auto object-contain"
+                />
+                <p className="mt-4 font-bold text-school-navy">
+                  Bishop Dunstan School
+                </p>
+                <p className="mt-2 text-xs text-slate-500">
+                  School campus photograph
+                </p>
+              </div>
             </div>
 
-            <div>
-              <p className="font-bold uppercase tracking-widest text-amber-600">
+            {/* ABOUT TEXT */}
+            <div className="reveal">
+              <p className="font-bold uppercase tracking-[0.2em] text-school-accent">
                 About Our School
               </p>
 
-              <h2 className="mt-4 text-3xl font-extrabold text-[#102344] md:text-4xl">
-                Welcome to the Bishop Dunstan Community
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-school-navy md:text-4xl">
+                Welcome to the
+                <span className="text-school-accent">
+                  {" "}Bishop Dunstan Community
+                </span>
               </h2>
 
               <p className="mt-6 leading-8 text-slate-600">
-                Learn more about Bishop Dunstan School, its
-                history, educational programmes and school
-                community. This section will introduce visitors
-                to the values and opportunities that make the
-                school unique.
+                Learn more about Bishop Dunstan School, its history,
+                educational programmes and school community. This
+                section introduces visitors to the values and
+                opportunities that make the school unique.
               </p>
 
               <a
                 href="#contact"
-                className="mt-7 inline-block rounded-lg bg-[#102344] px-7 py-4 font-semibold text-white hover:bg-[#1c416f]"
+                className="btn-primary mt-8"
               >
-                Learn More
+                Learn More <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
         </section>
 
-        {/* QUICK LINKS */}
+        {/* QUICK LINKS / ADMISSIONS */}
         <section id="admissions" className="bg-white py-20">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="mb-12 text-center">
-              <p className="font-bold uppercase tracking-widest text-amber-600">
-                Explore
-              </p>
+            <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <p className="font-bold uppercase tracking-[0.2em] text-school-accent">
+                  Explore
+                </p>
 
-              <h2 className="mt-3 text-4xl font-extrabold text-[#102344]">
-                Quick Links
-              </h2>
+                <h2 className="mt-3 text-3xl font-extrabold text-school-navy md:text-4xl">
+                  Find Your Way Around
+                </h2>
+
+                <p className="mt-4 max-w-xl leading-7 text-slate-500">
+                  Access important information about our school.
+                </p>
+              </div>
+
+              <div className="hidden h-1 w-24 rounded-full bg-school-sky md:block" />
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {quickLinks.map((link) => (
+              {quickLinks.map((link, index) => (
                 <a
                   key={link.title}
                   href={link.href}
-                  className="rounded-2xl border border-slate-200 bg-slate-50 p-8 text-center font-bold text-[#102344] shadow-sm transition hover:-translate-y-1 hover:border-amber-400 hover:shadow-lg"
+                  style={{ transitionDelay: `${index * 80}ms` }}
+                  className="feature-card reveal group relative overflow-hidden"
                 >
-                  {link.title} →
+                  <span className="text-sm font-bold tracking-widest text-school-accent">
+                    {link.number}
+                  </span>
+
+                  <h3 className="mt-6 text-xl font-extrabold text-school-navy transition-colors group-hover:text-school-accent">
+                    {link.title}
+                  </h3>
+
+                  <p className="mt-3 min-h-14 text-sm leading-6 text-slate-500">
+                    {link.description}
+                  </p>
+
+                  <div className="mt-6 flex items-center justify-between font-bold text-school-accent">
+                    <span className="text-sm">Explore</span>
+                    <span className="transition-transform duration-300 group-hover:translate-x-2">
+                      →
+                    </span>
+                  </div>
                 </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* NEWS */}
-        <section id="news" className="bg-slate-100 py-20">
+        {/* LATEST NEWS */}
+        <section id="news" className="bg-school-grey py-20">
           <div className="mx-auto max-w-7xl px-6">
-            <h2 className="text-4xl font-extrabold text-[#102344]">
-              Latest News & Events
-            </h2>
+            <div className="reveal mb-10">
+              <p className="font-bold uppercase tracking-[0.2em] text-school-accent">
+                Stay Connected
+              </p>
 
-            <div className="mt-8 rounded-2xl bg-white p-8 shadow-sm">
-              <p className="text-slate-600">
-                Official school announcements and upcoming
-                events will appear here.
+              <h2 className="mt-3 text-3xl font-extrabold text-school-navy md:text-4xl">
+                Latest News & Events
+              </h2>
+
+              <p className="mt-4 max-w-2xl leading-7 text-slate-500">
+                Keep up with official announcements, school activities
+                and upcoming events.
               </p>
             </div>
+
+            <div className="news-card reveal flex flex-col items-center gap-6 p-8 text-center sm:flex-row sm:text-left md:p-10">
+              <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-school-sky-light text-4xl text-school-accent">
+                ✦
+              </div>
+
+              <div className="flex-1">
+                <h3 className="text-xl font-bold text-school-navy">
+                  School Updates Coming Soon
+                </h3>
+
+                <p className="mt-2 leading-7 text-slate-500">
+                  Official school announcements and upcoming events
+                  will be shared here. Visit this section to stay
+                  connected with school life.
+                </p>
+              </div>
+
+              <a
+                href="#contact"
+                className="btn-outline shrink-0"
+              >
+                Get in Touch →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ADMISSIONS CALL TO ACTION */}
+        <section className="relative overflow-hidden bg-gradient-to-r from-[#83CFFF] to-[#DDF3FF] py-16">
+          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[35px] border-white/30" />
+
+          <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-6 text-center md:flex-row md:text-left">
+            <div className="reveal">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-school-navy">
+                Take the next step
+              </p>
+
+              <h2 className="mt-3 text-3xl font-extrabold text-school-navy md:text-4xl">
+                Discover Your Opportunities
+              </h2>
+
+              <p className="mt-3 max-w-xl text-school-navy/75">
+                Connect with Bishop Dunstan School to learn more
+                about admissions and the school community.
+              </p>
+            </div>
+
+            <a
+              href="#contact"
+              className="btn-primary reveal bg-school-navy text-white hover:border-school-navy hover:bg-[#254D70]"
+            >
+              Contact the School →
+            </a>
           </div>
         </section>
       </main>
 
       {/* FOOTER */}
-      <footer id="contact" className="bg-[#102344] px-6 py-12 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-8">
+      <footer id="contact" className="bg-school-navy px-6 pb-8 pt-14 text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-bold">
-              Bishop Dunstan School
-            </h2>
-            <p className="mt-3 text-slate-300">
-              Official school website
+            <div className="flex items-center gap-4">
+              <Image
+                src="/school%20badge.png"
+                alt="Bishop Dunstan School badge"
+                width={65}
+                height={65}
+                className="rounded-lg bg-white p-1 object-contain"
+              />
+
+              <div>
+                <h2 className="text-xl font-extrabold">
+                  Bishop Dunstan School
+                </h2>
+                <p className="mt-1 text-sm text-blue-100">
+                  Official School Website
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-6 max-w-md text-sm leading-7 text-blue-100">
+              Discover our school community, learning opportunities
+              and the experiences that contribute to student growth.
             </p>
           </div>
 
           <div>
-            <h3 className="font-bold text-amber-400">
-              Contact
+            <h3 className="font-bold text-school-sky">
+              Contact Information
             </h3>
-            <p className="mt-3 text-slate-300">
+
+            <p className="mt-4 text-sm leading-7 text-blue-100">
               Official contact information coming soon.
             </p>
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-7xl border-t border-white/20 pt-6 text-center text-sm text-slate-300">
-          © Bishop Dunstan School. All rights reserved.
+        <div className="mx-auto mt-12 max-w-7xl border-t border-white/20 pt-6 text-center text-xs text-blue-100">
+          © 2026 Bishop Dunstan School.
+          All rights reserved.
         </div>
       </footer>
     </div>
